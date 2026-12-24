@@ -109,7 +109,7 @@ Example `GET /health` response:
 
 ## 7. Important Links
 
-- **Live Demo (Vercel):** `https://YOUR-VERCEL-APP.vercel.app`
+- **Live Demo (GitHub Pages):** `https://anshverma2203.github.io/Cloud_computing_project2/`
 - **Health Check (Render):** `https://YOUR-RENDER-APP.onrender.com/health`
 - **GitHub Repository:** `https://github.com/anshverma2203/Cloud_computing_project2`
 - **Demo Video:** `https://YOUR-VIDEO-LINK`

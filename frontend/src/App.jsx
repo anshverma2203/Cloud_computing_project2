@@ -11,6 +11,7 @@ import {
   fetchHistory,
   getSavedUser,
   getToken,
+  IS_STANDALONE_MODE,
   saveAuth,
   submitAdvice,
 } from './api';
@@ -135,6 +136,7 @@ function App() {
       <footer className="footer no-print">
         <div className="container">
           CloudWise &middot; Cloud Hackathon 2026 (25VA302) &middot; Cost values are illustrative estimates only.
+          {IS_STANDALONE_MODE && ' (Standalone browser demo — data saved locally)'}
         </div>
       </footer>
     </div>

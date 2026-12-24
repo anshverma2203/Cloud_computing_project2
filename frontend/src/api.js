@@ -1,4 +1,16 @@
+import {
+  localDeleteAdvice,
+  localFetchAdviceById,
+  localFetchHistory,
+  localLogin,
+  localSignup,
+  localSubmitAdvice,
+} from './localAdvisor';
+
+// When VITE_STANDALONE is 'true' (GitHub Pages build), browser localStorage is used directly.
+// Otherwise requests go to the Express backend at VITE_API_URL (default: http://localhost:5000).
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+export const IS_STANDALONE_MODE = import.meta.env.VITE_STANDALONE === 'true';
 
 export function getToken() {
   return localStorage.getItem('cloudwise_token');
@@ -59,6 +71,7 @@ async function request(path, options = {}) {
 }
 
 export function signup(payload) {
+  if (IS_STANDALONE_MODE) return localSignup(payload);
   return request('/api/auth/signup', {
     method: 'POST',
     body: JSON.stringify(payload),
@@ -66,6 +79,7 @@ export function signup(payload) {
 }
 
 export function login(payload) {
+  if (IS_STANDALONE_MODE) return localLogin(payload);
   return request('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify(payload),
@@ -73,6 +87,7 @@ export function login(payload) {
 }
 
 export function submitAdvice(payload) {
+  if (IS_STANDALONE_MODE) return Promise.resolve(localSubmitAdvice(payload, getToken()));
   return request('/api/advice', {
     method: 'POST',
     body: JSON.stringify(payload),
@@ -80,14 +95,17 @@ export function submitAdvice(payload) {
 }
 
 export function fetchHistory() {
+  if (IS_STANDALONE_MODE) return Promise.resolve(localFetchHistory(getToken()));
   return request('/api/advice');
 }
 
 export function fetchAdviceById(id) {
+  if (IS_STANDALONE_MODE) return Promise.resolve(localFetchAdviceById(id, getToken()));
   return request(`/api/advice/${id}`);
 }
 
 export function deleteAdvice(id) {
+  if (IS_STANDALONE_MODE) return Promise.resolve(localDeleteAdvice(id, getToken()));
   return request(`/api/advice/${id}`, {
     method: 'DELETE',
   });
